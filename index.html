@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>独秀 · 同辉｜单人赛竞赛台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f2e9;color:#172d26;font:15px/1.6 "Microsoft YaHei UI","PingFang SC",sans-serif}button,select,input,textarea{font:inherit}button,select{cursor:pointer}button:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid #dc8c46;outline-offset:3px}button{border:1px solid #bdcabe;background:#fffdf6;color:#174c39;border-radius:8px;padding:8px 16px;font-weight:600}button:hover{background:#eeeee0}button.dark{color:#fff9e9;background:#15503d;border-color:#15503d}button.dark:hover{background:#21664c}button.danger{color:#9b342b}button:disabled{opacity:.5;cursor:default}header{background:#0d372c;color:#f7ead2;border-bottom:5px solid #bc8658}main,.head{max-width:1480px;margin:auto;padding:0 clamp(18px,4vw,64px)}.head{padding-top:26px;padding-bottom:25px}.top,.row,.between,.tabs,.tools,.badges{display:flex;align-items:center;gap:12px}.between,.top{justify-content:space-between}.brand{display:flex;align-items:center;gap:12px;font-size:15px;letter-spacing:.09em}.mark{font:bold 24px Georgia;border:2px solid #d6b98e;color:#f2ddb6;width:40px;height:40px;border-radius:50%;display:grid;place-items:center}.edition{color:#e1c49b;font-size:14px}.head h1{font:600 clamp(32px,4vw,55px)/1.2 "SimSun","Songti SC",serif;margin:22px 0 12px;letter-spacing:.025em}.meta{color:#d6dfcc}.tabs{gap:0;border-bottom:1px solid #c6cbbf;margin:17px 0 22px;overflow:auto}.tabs button{background:none;border:0;border-radius:0;padding:13px 21px;white-space:nowrap;color:#637067}.tabs button.on{color:#174d38;box-shadow:inset 0 -3px #236347}.tools{flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #cbd2c5;background:#faf9f2;border-radius:12px;margin-bottom:24px}.stat{padding:13px 23px;border-right:1px solid #d9dcd1}.stat:last-child{border:0}.stat b{font:600 32px Georgia,"Microsoft YaHei",serif;color:#174c39}.stat small{display:block;color:#52695c}.panel{margin:16px 0 32px}.panel h2{font-size:23px;margin:0}.panel p{color:#52665c;margin:6px 0 12px}.between{flex-wrap:wrap}.controls{margin:16px 0;display:flex;flex-wrap:wrap;gap:12px}.controls select{border:1px solid #c4cdbf;border-radius:8px;background:#fffef9;color:#294737;padding:8px}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:12px}.card{display:block;text-align:left;background:#fffef9;border:1px solid #ccd1c6;border-left:4px solid #bac4ba;border-radius:8px;padding:11px 13px;color:#1a332a;min-width:0}.card.ready{border-left-color:#338064}.card.done{border-left-color:#a57447}.card .cap,.card .foot{display:flex;justify-content:space-between;align-items:center;color:#5c7065;font-size:12px;font-weight:500}.card .cap{border-bottom:1px solid #e0e3d8;padding-bottom:7px}.card .team{display:flex;justify-content:space-between;font-size:17px;padding:5px 0;gap:6px}.team span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.card .foot{border-top:1px solid #e0e3d8;padding-top:6px}.tip,footer{color:#5e7066;font-size:13px}footer{margin:20px 0 36px}.notice{background:#e3ebdc;padding:11px 16px;border-radius:7px;margin:12px 0}#chartBox{overflow:auto;border:1px solid #c9cfbf;border-radius:10px;max-height:77vh;background:#fffdf6}#chart{display:block;height:auto;width:100%;cursor:pointer}#chart.zoom{width:2800px;max-width:none}dialog{padding:22px;border:1px solid #bbc9b8;border-radius:14px;background:#fffdf6;color:#173529;width:min(540px,94vw);max-height:90vh;overflow:auto}dialog::backdrop{background:#092c2388}dialog h2{margin:0;font-size:23px}.dfooter{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}.scoreRow{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:7px 0}.scoreRow input{width:84px;border:1px solid #adbdac;border-radius:6px;padding:7px;text-align:center}.error{color:#973b2f;min-height:1.5em}textarea{width:100%;height:38vh;border:1px solid #a9bdaa;border-radius:7px;padding:9px;line-height:1.5}.daygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}.day{border-top:4px solid #357158;border-radius:8px;background:#fffdf6;padding:15px 18px}.day b{font:600 30px Georgia,serif}.day h3{margin:6px 0}.day li{font-size:13px}.day ul{padding-left:18px}.places{color:#365a40;font-weight:bold}.empty{padding:27px 8px;color:#52645b}.warn{color:#8a422a}button.link{padding:2px 5px;border:0;background:none}.win{color:#196242}[hidden]{display:none!important}
+@media(max-width:680px){.stats{grid-template-columns:1fr 1fr}.stat{border-bottom:1px solid #d9dcd1}.daygrid{grid-template-columns:1fr}.edition{display:none}.tabs button{padding:11px 12px}.head h1{font-size:31px}.controls select{max-width:100%}.top{align-items:flex-start}.brand{font-size:12px}.head{padding-top:16px}.tools button{font-size:13px;padding:6px 10px}}
+#playerEditor{width:min(680px,94vw)}
+.editorList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;max-height:48vh;overflow:auto;padding:4px}
+.editorList label{display:flex;gap:9px;align-items:center;background:#f4f4eb;padding:6px 8px;border-radius:6px}
+.editorList span{white-space:nowrap;font-size:13px;color:#416052}.editorList input{min-width:0;width:100%;padding:6px 8px;border:1px solid #a6b9a8;border-radius:5px;background:white;color:#18392a}
+.scoreRow .playerName{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}.scoreRow .rename{font-size:13px;text-decoration:underline;text-underline-offset:3px}
+#previewDialog{width:min(1280px,96vw);padding:16px;box-sizing:border-box}
+#previewDialog .between{margin-bottom:10px}#previewScroll{max-height:68vh;overflow:auto;background:#e1e7dd;border:1px solid #bfccbe;border-radius:8px}
+#previewImage{width:100%;height:auto;display:block}#previewImage.zoomed{width:2685px;max-width:none}
+#previewInfo{font-size:13px;color:#49604f;margin-top:2px}
+@media(max-width:550px){.editorList{grid-template-columns:1fr}#previewDialog{padding:10px}}
+</style></head><body><header><div class="head"><div class="top"><div class="brand"><span class="mark">8</span>桂林研发中心台球协会</div><span class="edition">2026 第二届　/　独秀 · 同辉</span></div><h1>中式黑八单人挑战赛</h1><div class="meta">12月5日—12月12日　 ·　星盛台球俱乐部　 ·　30人双败淘汰制</div></div></header>
+<main><nav class="tabs" aria-label="竞赛台页面"><button class="on" data-tab="desk">比赛工作台</button><button data-tab="map">全程对阵图</button><button data-tab="plan">赛程安排</button></nav><div class="stats" id="stats"></div><div id="warning" class="warn" role="status"></div>
+<section class="panel" id="desk"><div class="between"><div><h2>比赛场次</h2><p>选择场次填写终场比分，胜者和负者对应的签位将自动更新。</p></div><div class="tools"><button id="editPlayers">编辑选手姓名</button><button id="names">批量录入与抽签</button><button class="previewAction">预览对阵图</button><button class="dark export">下载对阵图 PNG</button></div></div><div class="controls"><select id="round" aria-label="选择轮次"></select><select id="status" aria-label="筛选比赛状态"><option value="all">全部状态</option><option value="ready">可录分</option><option value="done">已完赛</option><option value="wait">待对手</option><option value="bye">自动晋级</option></select><button id="available">查看所有可录分场次</button></div><div id="cards" class="cards"></div></section>
+<section class="panel" id="map" hidden><div class="between"><div><h2>全程对阵图</h2><p>点击场次卡片录分。实线连接同组晋级，跨组落位按卡片上的来源场号查找。</p></div><div class="tools"><button id="zoom">放大查看</button><button class="previewAction">预览对阵图</button><button class="dark export">下载对阵图 PNG</button></div></div><div id="chartBox"><canvas id="chart" aria-label="30人单打完整双败对阵图，各场也可在比赛工作台访问"></canvas></div></section>
+<section class="panel" id="plan" hidden><h2>赛程安排</h2><p>以下为周末分日建议。具体开球时间按可用球台、场馆时段和实际进度确定。</p><div id="days" class="daygrid"></div><p class="notice">同一选手的前序场次结束后，再安排其下一场并留足休息。决赛日按可能打满两场抢13预留场地。</p></section>
+<div class="places" id="places"></div><footer id="saveinfo">比分与签位保存在当前浏览器。请固定使用同一浏览器和同一份 HTML 文件。</footer></main>
+<dialog id="match"><div class="between"><h2 id="mTitle"></h2><button class="link" data-close="match" aria-label="关闭">✕</button></div><p id="mInfo"></p><form id="scoreForm"><div id="scoreFields"></div><p id="route" class="tip"></p><div id="mError" class="error" role="alert"></div><div class="dfooter"><button type="button" id="clearScore" class="danger">撤销比分</button><button type="button" data-close="match">关闭</button><button class="dark" id="submitScore">保存比分</button></div></form></dialog>
+<dialog id="playerEditor" aria-labelledby="editTitle"><div class="between"><h2 id="editTitle">编辑选手姓名</h2><button data-close="playerEditor" aria-label="关闭姓名编辑">✕</button></div><p>按签号填写真实姓名。已录比分、晋级记录和名次都跟随原签号。</p><form id="playerForm"><div id="playerInputs" class="editorList"></div><div id="playerError" role="alert" class="error"></div><div class="dfooter"><button type="button" data-close="playerEditor">取消</button><button class="dark" type="submit">保存姓名</button></div></form></dialog>
+<dialog id="previewDialog" aria-labelledby="previewTitle"><div class="between"><div><h2 id="previewTitle">对阵图预览</h2><div id="previewInfo" role="status"></div></div><div class="tools"><button id="previewZoom">放大查看</button><button id="savePreview" class="dark">下载此图</button><button data-close="previewDialog">关闭</button></div></div><div id="previewScroll"><img id="previewImage" alt="当前单打签表导出预览"></div></dialog>
+<dialog id="roster"><h2>参赛名单与抽签</h2><p>每行一人，共30人。签序中的第1人和第30人分处上下半区，首轮轮空。可按既有签序粘贴，或随机打乱后保存。</p><textarea id="namesInput" aria-label="30名选手，每行一人" spellcheck="false"></textarea><div id="rError" class="error"></div><div class="dfooter"><button id="shuffle">随机打乱</button><button data-close="roster">取消</button><button class="dark" id="saveNames">保存签序</button></div></dialog>
+<script>
+'use strict';
+const phases=[];
+const games=[null];
+const W=n=>({w:n}), L=n=>({l:n}), P=n=>({p:n});
+const winners=(start,count)=>Array.from({length:count},(_,i)=>W(start+i));
+const losers=(start,count)=>Array.from({length:count},(_,i)=>L(start+i));
+const pairs=items=>Array.from({length:items.length/2},(_,i)=>items.slice(i*2,i*2+2));
+const zip=(a,b)=>a.map((s,i)=>[s,b[i]]);
+function phase(title,kind,day,race,sources){
+  const group={title,kind,day,race,ids:[]}; phases.push(group);
+  for(const src of sources){const id=games.length;games.push({id,src,group,race});group.ids.push(id)}
+}
+const opening=[P(1),P(0),...Array.from({length:28},(_,i)=>P(i+2)),P(0),P(30)];
+phase('首轮','首轮',0,5,pairs(opening));
+phase('败者组第一轮','败者组',0,5,pairs(losers(1,16)));
+phase('胜者组第一轮','胜者组',0,5,pairs(winners(1,16)));
+phase('败者组第二轮','败者组',1,5,zip(winners(17,8),losers(25,8).reverse()));
+phase('胜者组第二轮','胜者组',1,7,pairs(winners(25,8)));
+phase('败者组第三轮','败者组',1,7,pairs(winners(33,8)));
+phase('胜者组半决赛','胜者组',1,9,pairs(winners(41,4)));
+phase('败者组第四轮','败者组',1,7,zip(winners(45,4),[42,41,44,43].map(L)));
+phase('胜者组决赛','胜者组',1,9,[[W(49),W(50)]]);
+phase('败者组第五轮','败者组',1,7,pairs(winners(51,4)));
+phase('败者组第六轮','败者组',2,7,zip(winners(56,2),[50,49].map(L)));
+phase('败者组半决赛','败者组',2,9,[[W(58),W(59)]]);
+phase('败者组决赛','败者组',2,9,[[W(60),L(55)]]);
+phase('总决赛','决赛',2,13,[[W(55),W(61)]]);
+phase('决胜加赛','决赛',2,13,[[W(55),W(61)]]);
+const pad=n=>String(n).padStart(2,'0');
+function sourceText(src){if('p' in src)return src.p?pad(src.p)+'号签':'轮空';return '#'+pad(src.w||src.l)+(src.w?' 胜':' 负')}
+function validScore(v,race){return Array.isArray(v)&&v.length===2&&v.every(n=>Number.isInteger(n)&&n>=0&&n<=race)&&Math.max(...v)===race&&v[0]!==v[1]}
+function evaluate(records){
+  const out=[null];
+  for(const g of games.slice(1)){
+    const slots=g.src.map(s=>'p' in s?s.p:s.w?out[s.w].win:out[s.l].lose);
+    const m={slots,status:'wait',win:null,lose:null,score:null};
+    if(g.id===63 && (out[62].status!=='done'||out[62].win!==out[61].win))m.status=out[62].status==='done'?'off':'conditional';
+    else if(slots.every(x=>x!==null)){
+      if(slots.includes(0)){m.status='bye';m.win=slots[0]||slots[1];m.lose=0}
+      else{
+        m.status='ready';
+        const rec=records[g.id];
+        if(rec&&rec.ids[0]===slots[0]&&rec.ids[1]===slots[1]&&validScore(rec.score,g.race)){
+          m.status='done';m.score=rec.score;
+          const a=rec.score[0]>rec.score[1]?0:1;m.win=slots[a];m.lose=slots[1-a];
+        }
+      }
+    }
+    out.push(m);
+  }
+  return out;
+}
+const days=[
+ {date:'12.05',week:'周六',name:'开赛日',range:'01–32',target:'完成首轮、败者组第一轮和胜者组第一轮。',count:'28场'},
+ {date:'12.06',week:'周日',name:'晋级日',range:'33–57',target:'推进胜败两组，产生胜者组冠军和败者组第六轮对阵。',count:'25场'},
+ {date:'12.12',week:'周六',name:'决赛日',range:'58–63',target:'决出前四名、季军和冠亚军，预留一场决胜加赛。',count:'5或6场'}
+];
+</script><script>const $=id=>document.getElementById(id);
+const key='guilin-pool-2026-dec-singles-30-v1';
+const fresh=()=>({version:1,rev:0,names:Array.from({length:30},(_,i)=>'选手'+pad(i+1)),records:{}});
+let state=fresh(),storageOK=true;
+try{const raw=localStorage.getItem(key);if(raw){const v=JSON.parse(raw);if(v.version!==1||!Array.isArray(v.names)||v.names.length!==30||!v.names.every(n=>typeof n==='string'&&n.trim())||!v.records)throw Error();state=v}}catch{$('warning').textContent='未能读取本地比赛记录，请确认使用原来的浏览器及文件位置。';storageOK=false}
+let model,selected=0,editRev=0,hits=[];
+const st={ready:'可录分',done:'已完赛',wait:'待对手',bye:'自动晋级',off:'无需加赛',conditional:'条件加赛'};
+const pname=(n,fallback)=>n===null?fallback:n===0?'轮空':state.names[n-1];
+function node(tag,cls,str){const e=document.createElement(tag);if(cls)e.className=cls;if(str!==undefined)e.textContent=str;return e}
+function commit(next){
+ if(storageOK){try{const v=JSON.parse(localStorage.getItem(key)||'null');if(v&&v.rev!==state.rev){state=v;render();alert('另一窗口已更新比赛，请重新打开该场核对。');return false}
+ next.rev=state.rev+1;localStorage.setItem(key,JSON.stringify(next))}catch{storageOK=false;$('warning').textContent='浏览器无法保存数据。本次录分只在当前页面有效，请及时下载对阵图。'}}
+ if(!storageOK)next.rev=state.rev+1;state=next;render();return true;
+}
+window.addEventListener('storage',e=>{if(e.key===key&&e.newValue){try{state=JSON.parse(e.newValue);render()}catch{}}});
+function render(){
+ model=evaluate(state.records);const completed=model.filter(m=>m?.status==='done').length;const ready=model.filter(m=>m?.status==='ready').length;
+ const stats=$('stats');stats.replaceChildren();
+ for(const [v,t] of [['30','参赛选手'],['2','首轮轮空'],[completed,'已完赛场次'],[ready,'当前可录分']]){const e=node('div','stat');e.append(node('b','',v),node('small','',t));stats.append(e)}
+ const finish=model[63].status==='done'?model[63]:model[63].status==='off'?model[62]:null;
+ $('places').textContent=[finish?'冠军　'+pname(finish.win):'',finish?'亚军　'+pname(finish.lose):'',model[61].status==='done'?'季军　'+pname(model[61].lose):'',model[60].status==='done'?'第四名　'+pname(model[60].lose):''].filter(Boolean).join('　　 ');
+ renderCards();if(!$('map').hidden)drawChart();
+}
+function renderCards(){
+ const target=$('cards');target.replaceChildren();for(const g of games.slice(1)){
+  const m=model[g.id];if($('round').value!=='all'&&!phases[+$('round').value].ids.includes(g.id))continue;if($('status').value!=='all'&&$('status').value!==m.status)continue;
+  const e=node('button','card '+m.status);e.type='button';const cap=node('div','cap');cap.append(node('span','','#'+pad(g.id)+'　'+g.group.title),node('span','',st[m.status]));e.append(cap);
+  m.slots.forEach((s,j)=>{const t=node('div','team'+(m.win&&s===m.win?' win':''));t.append(node('span','',pname(s,sourceText(g.src[j]))),node('b','',m.score?m.score[j]:'—'));e.append(t)});
+  const ft=node('div','foot');ft.append(node('span','','抢'+g.race),node('span','',m.status==='ready'?'录入比分 ↗':'查看场次 ↗'));e.append(ft);e.onclick=()=>openMatch(g.id);target.append(e);
+ }if(!target.children.length)target.append(node('p','empty','当前筛选下没有场次。'))
+}
+function destination(id,type){return games.slice(1,63).filter(g=>g.src.some(s=>s[type]===id)).map(g=>'#'+pad(g.id)).join('、')}
+function openMatch(id){
+ selected=id;editRev=state.rev;const g=games[id],m=model[id],can=['ready','done'].includes(m.status);
+ $('mTitle').textContent='#'+pad(id)+'　'+g.group.title;$('mInfo').textContent=st[m.status]+'　·　抢'+g.race+'　·　先赢'+g.race+'局者胜';
+ const fields=$('scoreFields');fields.replaceChildren();m.slots.forEach((s,i)=>{const label=node('div','scoreRow');
+ const who=node('span','playerName');const name=node('b','',pname(s,sourceText(g.src[i])));name.id='matchName'+i;who.append(name);
+ if(s>0){const rename=node('button','link rename','改名');rename.type='button';rename.setAttribute('aria-label','修改'+pname(s)+'的姓名');rename.onclick=e=>{e.preventDefault();openPlayerEditor(s)};who.append(rename)}
+ label.append(who);const inp=node('input');inp.type='number';inp.step='1';inp.min=0;inp.max=g.race;inp.required=true;inp.disabled=!can;inp.id='val'+i;inp.setAttribute('aria-labelledby','matchName'+i);inp.value=m.score?.[i]??'';inp.placeholder='局数';label.append(inp);fields.append(label)});
+ $('route').textContent=id>=62?'胜者组冠军赢下场62即夺冠；败者组冠军赢场62时，两人进入场63，从0∶0开始抢13。':'胜者 → '+(destination(id,'w')||'结束')+'　｜　负者 → '+(destination(id,'l')||'淘汰');
+ $('mError').textContent='';$('submitScore').hidden=!can;$('clearScore').hidden=m.status!=='done';$('match').showModal();if(can)$('val0').focus();
+}
+function changeScore(rec){
+ if(state.rev!==editRev){$('mError').textContent='数据已在其他窗口更新，请关闭后重新选择。';return}
+ const next={...state,records:{...state.records}};if(rec)next.records[selected]=rec;else delete next.records[selected];
+ const check=evaluate(next.records);const removed=Object.keys(next.records).filter(id=>check[id].status!=='done');
+ if(removed.length&&!confirm('此次更改会撤销下游场次 '+removed.map(n=>'#'+pad(n)).join('、')+' 的比分，需要重新录入。继续吗？'))return;
+ for(const id of removed)delete next.records[id];if(commit(next))$('match').close();
+}
+$('scoreForm').onsubmit=e=>{e.preventDefault();const g=games[selected],m=model[selected],scores=[$('val0').valueAsNumber,$('val1').valueAsNumber];if(!validScore(scores,g.race)){$('mError').textContent='请输入有效终场比分：胜者恰为'+g.race+'局，另一方少于'+g.race+'局。';return}changeScore({ids:m.slots.slice(),score:scores})};
+$('clearScore').onclick=()=>{if(confirm('撤销本场比分？'))changeScore(null)};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());
+$('names').onclick=()=>{editRev=state.rev;$('namesInput').value=state.names.join('\n');$('rError').textContent=Object.keys(state.records).length?'已开始录分；仅可按原签位修正姓名。':'';$('shuffle').disabled=!!Object.keys(state.records).length;$('roster').showModal()};
+function takeNames(){const a=$('namesInput').value.trim().split(/\r?\n/).map(v=>v.trim());if(a.length!==30||a.some(n=>!n||n.length>28)||new Set(a).size!==30){$('rError').textContent='请填写30个不重复的姓名，每行一人、最多28个字符。同名者请加部门或编号。';return null}return a}
+$('shuffle').onclick=()=>{const a=takeNames();if(!a)return;for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}$('namesInput').value=a.join('\n');$('rError').textContent='签序已打乱，点击保存后生效。'};
+$('saveNames').onclick=()=>{const a=takeNames();if(!a)return;if(editRev!==state.rev){$('rError').textContent='其他窗口已更新，请重新打开名单。';return}if(Object.keys(state.records).length&&a.some((v,i)=>state.names.includes(v)&&state.names[i]!==v)){$('rError').textContent='已有比赛结果，不能互换签位。请只修正原签位姓名。';return}if(Object.keys(state.records).length&&!confirm('已有比分。确认这些姓名对应原选手签位吗？'))return;if(commit({...state,names:a}))$('roster').close()};
+let rosterRevision;
+function openPlayerEditor(slot=1){
+  rosterRevision=state.rev;
+  const list=$('playerInputs');
+  list.replaceChildren();
+  state.names.forEach((value,i)=>{
+    const label=node('label'),field=node('input');
+    field.value=value;
+    field.maxLength=28;
+    field.required=true;
+    field.autocomplete='off';
+    label.append(node('span','',pad(i+1)+'号签'),field);
+    list.append(label);
+  });
+  $('playerError').textContent='';
+  $('playerEditor').showModal();
+  const target=list.querySelectorAll('input')[slot-1];
+  target.focus();
+  target.select();
+}
+$('editPlayers').onclick=()=>openPlayerEditor();
+$('playerForm').onsubmit=e=>{
+  e.preventDefault();
+  if(state.rev!==rosterRevision){$('playerError').textContent='另一窗口已更新数据，请关闭并重新打开姓名编辑。';return}
+  const fields=Array.from($('playerInputs').querySelectorAll('input'));
+  const names=fields.map(field=>field.value.trim());
+  const invalid=names.findIndex((v,i)=>!v||names.indexOf(v)!==i);
+  if(invalid!==-1){$('playerError').textContent='请填写姓名。同名选手请在姓名后加部门或编号。';fields[invalid].focus();return}
+  const activeMatch=$('match').open;
+  const canContinue=activeMatch && editRev===state.rev;
+  if(!commit({...state,names}))return;
+  if(canContinue){
+    editRev=state.rev;
+    model[selected].slots.forEach((slot,i)=>{
+      if(slot>0){const el=$('matchName'+i);el.textContent=pname(slot);el.nextElementSibling.setAttribute('aria-label','修改'+pname(slot)+'的姓名')}
+    });
+  }
+  $('playerEditor').close();
+};
+function tab(which){for(const b of document.querySelectorAll('[data-tab]')){const on=b.dataset.tab===which;b.classList.toggle('on',on);$(b.dataset.tab).hidden=!on}if(which==='map')drawChart()}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+$('round').add(new Option('全部轮次','all'));phases.forEach((p,i)=>$('round').add(new Option(p.title,i)));$('round').value='0';
+$('round').onchange=$('status').onchange=renderCards;$('available').onclick=()=>{$('round').value='all';$('status').value='ready';renderCards()};
+days.forEach((d,i)=>{const box=node('article','day');box.append(node('b','',d.date),node('span','','　'+d.week),node('h3','',d.name+' · '+d.count),node('p','','场'+d.range+'　'+d.target));const ul=node('ul');phases.filter(p=>p.day===i).forEach(p=>ul.append(node('li','','#'+pad(p.ids[0])+(p.ids.length>1?'–'+pad(p.ids.at(-1)):'')+'　'+p.title+'　抢'+p.race)));box.append(ul);$('days').append(box)});
+
+const CW=3580,CH=2630,BW=342,BH=70;
+function layout(){
+ const a={};function put(ids,x,start,step){ids.forEach((id,i)=>a[id]={x,y:start+i*step})}
+ const seq=(s,n)=>Array.from({length:n},(_,i)=>s+i);
+ put(seq(1,16),66,332,76);put(seq(25,8),584,370,152);put(seq(41,4),1102,446,304);put(seq(49,2),1620,598,608);
+ put([55],2138,902,0);put([62],2656,902,0);put([63],3140,902,0);
+ for(const [start,n,col,y,step] of [[17,8,0,1720,94],[33,8,1,1720,94],[45,4,2,1767,188],[51,4,3,1767,188],[56,2,4,1861,376],[58,2,5,1861,376],[60,1,6,2049,0],[61,1,7,2049,0]])put(seq(start,n),66+col*442,y,step);
+ return a;
+}
+function drawChart(){
+ const cv=$('chart');cv.width=CW;cv.height=CH;const c=cv.getContext('2d');const pos=layout();hits=[];
+ function rect(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
+ function text(x,y,v,size,color,bold=false,max=9999){c.fillStyle=color;c.font=(bold?'bold ':'')+size+'px "Microsoft YaHei","PingFang SC",sans-serif';c.textBaseline='middle';let s=String(v);if(c.measureText(s).width>max){while(s.length&&c.measureText(s+'…').width>max)s=s.slice(0,-1);s+='…'}c.fillText(s,x,y)}
+ function path(arr,color='#99AB9B',width=2){c.beginPath();c.strokeStyle=color;c.lineWidth=width;arr.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke()}
+ rect(0,0,CW,CH,'#F7F5EC');rect(0,0,CW,172,'#103E32');text(64,61,'中式黑八单人挑战赛  /  30人双败对阵图',52,'#F8EACF',true);text(66,130,'独秀 · 同辉　｜　桂林研发中心台球协会 2026 第二届　｜　12月5日—12月12日　·　星盛台球俱乐部',27,'#D8E3D6');
+ text(2690,67,'32签位　·　30人　·　2个首轮轮空',37,'#F6D3A9',true);text(2690,125,'场号沿用32签表；实际对赛58或59场',26,'#D8E3D6');
+ text(68,216,'首轮与胜者组',34,'#174D38',true);
+ const heads=[['首轮 · 14场实赛',66],['胜者组第一轮',584],['胜者组第二轮',1102],['胜者组半决赛',1620],['胜者组决赛',2138],['总决赛',2656],['决胜加赛（如需）',3140]];
+ heads.forEach(([t,x])=>text(x,269,t,25,'#354F40',true));
+ rect(0,1529,CW,94,'#E1E9DC');text(68,1577,'败者组',34,'#174D38',true);text(285,1578,'每场负者淘汰。带“负”标记的签位来自相应胜者组场次。',26,'#46644E');
+ ['第一轮','第二轮','第三轮','第四轮','第五轮','第六轮','半决赛','决赛'].forEach((s,i)=>text(66+i*442,1655,'败者组'+s,25,'#354F40',true));
+ for(const g of games.slice(1)){
+  const p=pos[g.id];g.src.forEach((s,j)=>{if(!s.w||g.id===63)return;const from=pos[s.w];if((from.y>1530)!==(p.y>1530))return;
+  const ax=from.x+BW,ay=from.y,bx=p.x,by=p.y+(j?16:-14),mid=(ax+bx)/2;path([[ax,ay],[mid,ay],[mid,by],[bx,by]])})
+ }
+ for(const g of games.slice(1)){
+  const {x,y}=pos[g.id],m=model[g.id],muted=['off','conditional','bye'].includes(m.status);
+  rect(x,y-35,BW,BH,'#B7C6B6');rect(x+1,y-34,BW-2,BH-2,muted?'#EBEEE4':'#FFFDF6');
+  rect(x,y-35,68,BH,m.status==='done'?'#97663B':m.status==='ready'?'#27634E':'#52695A');
+  text(x+9,y-9,'#'+pad(g.id),23,'#FFF5E3',true);text(x+10,y+16,'抢'+g.race,16,'#EFE7D5');
+  path([[x+69,y],[x+BW-1,y]],'#D4DCCD',1);
+  m.slots.forEach((slot,j)=>{const yy=y+(j?16:-17);
+    const src=g.src[j];const source=sourceText(src);const value=pname(slot,'待定');
+    text(x+79,yy,source,16,'#5C7161',false,65);text(x+145,yy,value,22,m.win&&slot===m.win?'#165F42':'#172F26',true,151);
+    const marker=m.score?m.score[j]:(m.status==='bye'&&slot?'晋':'');text(x+303,yy,marker,20,'#1B6549',true);
+  });hits.push({id:g.id,x,y:y-35,w:BW,h:BH});
+ }
+ const explain=(x,y,b,s)=>{text(x,y,b,27,'#284E3B',true);text(x,y+48,s,23,'#455C4D')};
+ explain(2138,1080,'总决赛衔接','场55胜者对阵场61胜者。');
+ explain(2656,1080,'场62结束后','胜者组冠军赢下即夺冠。');
+ explain(3110,1080,'场63启动条件','败者组冠军赢场62，加赛抢13。');
+ if($('places').textContent)text(1620,1308,$('places').textContent,25,'#76532C',true,1800);
+ text(2718,2140,'负者获第四名',23,'#46644E');text(3160,2140,'负者获季军',23,'#46644E');text(3160,2181,'胜者进入场62',23,'#46644E');
+ rect(0,2468,CW,162,'#E1E9DC');text(66,2515,'读图　｜　# 为场号，“#25 负”表示场25负者。每张卡片右侧显示已录入的终场比分。',29,'#264636',true);
+ text(66,2575,'轮空无比分、无负者。场01、16为首轮轮空，场17、24在上游产生晋级人选后自动通过。',25,'#476454');
+ return cv;
+}
+$('chart').onclick=e=>{const r=$('chart').getBoundingClientRect(),x=(e.clientX-r.left)*CW/r.width,y=(e.clientY-r.top)*CH/r.height;const h=hits.find(h=>x>=h.x&&x<=h.x+h.w&&y>=h.y&&y<=h.y+h.h);if(h)openMatch(h.id)};
+$('zoom').onclick=()=>{const z=$('chart').classList.toggle('zoom');$('zoom').textContent=z?'适合宽度':'放大查看'};
+function downloadImage(url){
+  const a=node('a');
+  a.href=url;
+  a.download='独秀同辉-30人单打对阵图-'+new Date().toLocaleDateString('sv-SE')+'.png';
+  document.body.append(a);a.click();a.remove();
+}
+function chartBlob(){
+  return new Promise((resolve,reject)=>drawChart().toBlob(blob=>blob?resolve(blob):reject(Error('图片生成失败，请重试。')),'image/png'));
+}
+let previewURL='',previewRequest=0;
+async function openPreview(){
+  const request=++previewRequest;
+  const dialog=$('previewDialog'),img=$('previewImage');
+  img.classList.remove('zoomed');
+  $('previewZoom').textContent='放大查看';
+  $('previewZoom').disabled=$('savePreview').disabled=true;
+  $('previewInfo').textContent='正在生成预览…';
+  dialog.showModal();
+  try{
+    const blob=await chartBlob();
+    if(request!==previewRequest||!dialog.open)return;
+    previewURL=URL.createObjectURL(blob);
+    img.src=previewURL;
+    await img.decode();
+    if(request!==previewRequest||!dialog.open)return;
+    $('previewInfo').textContent='PNG　·　'+CW+' × '+CH;
+    $('previewZoom').disabled=$('savePreview').disabled=false;
+    $('previewScroll').scrollTo(0,0);
+  }catch(err){if(request===previewRequest)$('previewInfo').textContent='无法显示预览，请关闭后重试。'}
+}
+$('previewDialog').addEventListener('close',()=>{
+  previewRequest++;
+  $('previewImage').removeAttribute('src');
+  if(previewURL)URL.revokeObjectURL(previewURL);
+  previewURL='';
+});
+$('previewZoom').onclick=()=>{$('previewZoom').textContent=$('previewImage').classList.toggle('zoomed')?'适合宽度':'放大查看'};
+$('savePreview').onclick=()=>{if(previewURL)downloadImage(previewURL)};
+document.querySelectorAll('.previewAction').forEach(btn=>btn.onclick=openPreview);
+document.querySelectorAll('.export').forEach(btn=>btn.onclick=async()=>{
+  try{const url=URL.createObjectURL(await chartBlob());downloadImage(url);setTimeout(()=>URL.revokeObjectURL(url),30000)}
+  catch(err){alert(err.message)}
+});
+render();
+</script></body></html>
