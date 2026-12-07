@@ -13,16 +13,17 @@
 #previewImage{width:100%;height:auto;display:block}#previewImage.zoomed{width:2685px;max-width:none}
 #previewInfo{font-size:13px;color:#49604f;margin-top:2px}
 @media(max-width:550px){.editorList{grid-template-columns:1fr}#previewDialog{padding:10px}}
-</style></head><body><header><div class="head"><div class="top"><div class="brand"><span class="mark">8</span>桂林研发中心台球协会</div><span class="edition">2026 第二届　/　独秀 · 同辉</span></div><h1>中式黑八单人挑战赛</h1><div class="meta">12月5日—12月12日　 ·　星盛台球俱乐部　 ·　30人双败淘汰制</div></div></header>
+</style></head><body><header><div class="head"><div class="top"><div class="brand"><span class="mark">8</span>桂林研发中心台球协会</div><span class="edition">2026 第二届　/　独秀 · 同辉</span></div><h1>中式黑八单人挑战赛</h1><div class="meta">12月5日—12月12日　 ·　星盛台球俱乐部　 ·　32签位双败淘汰制</div></div></header>
 <main><nav class="tabs" aria-label="竞赛台页面"><button class="on" data-tab="desk">比赛工作台</button><button data-tab="map">全程对阵图</button><button data-tab="plan">赛程安排</button></nav><div class="stats" id="stats"></div><div id="warning" class="warn" role="status"></div>
-<section class="panel" id="desk"><div class="between"><div><h2>比赛场次</h2><p>选择场次填写终场比分，胜者和负者对应的签位将自动更新。</p></div><div class="tools"><button id="editPlayers">编辑选手姓名</button><button id="names">批量录入与抽签</button><button class="previewAction">预览对阵图</button><button class="dark export">下载对阵图 PNG</button></div></div><div class="controls"><select id="round" aria-label="选择轮次"></select><select id="status" aria-label="筛选比赛状态"><option value="all">全部状态</option><option value="ready">可录分</option><option value="done">已完赛</option><option value="wait">待对手</option><option value="bye">自动晋级</option></select><button id="available">查看所有可录分场次</button></div><div id="cards" class="cards"></div></section>
-<section class="panel" id="map" hidden><div class="between"><div><h2>全程对阵图</h2><p>点击场次卡片录分。实线连接同组晋级，跨组落位按卡片上的来源场号查找。</p></div><div class="tools"><button id="zoom">放大查看</button><button class="previewAction">预览对阵图</button><button class="dark export">下载对阵图 PNG</button></div></div><div id="chartBox"><canvas id="chart" aria-label="30人单打完整双败对阵图，各场也可在比赛工作台访问"></canvas></div></section>
+<section class="panel" id="desk"><div class="between"><div><h2>比赛场次</h2><p>先在「编辑选手姓名」按现场签位填写到场选手，再选择场次补录终场比分。</p></div><div class="tools"><button id="editPlayers">编辑选手姓名</button><button id="names">批量录入与抽签</button><button class="previewAction">预览对阵图</button><button class="dark export">下载对阵图 PNG</button></div></div><div class="controls"><select id="round" aria-label="选择轮次"></select><select id="status" aria-label="筛选比赛状态"><option value="all">全部状态</option><option value="ready">可录分</option><option value="done">已完赛</option><option value="wait">待对手</option><option value="bye">自动晋级</option><option value="empty">双方缺席</option></select><button id="available">查看所有可录分场次</button></div><div id="cards" class="cards"></div></section>
+<section class="panel" id="map" hidden><div class="between"><div><h2>全程对阵图</h2><p>点击场次卡片录分。实线连接同组晋级，跨组落位按卡片上的来源场号查找。</p></div><div class="tools"><button id="zoom">放大查看</button><button class="previewAction">预览对阵图</button><button class="dark export">下载对阵图 PNG</button></div></div><div id="chartBox"><canvas id="chart" aria-label="32签位单打完整双败对阵图，各场也可在比赛工作台访问"></canvas></div></section>
 <section class="panel" id="plan" hidden><h2>赛程安排</h2><p>以下为周末分日建议。具体开球时间按可用球台、场馆时段和实际进度确定。</p><div id="days" class="daygrid"></div><p class="notice">同一选手的前序场次结束后，再安排其下一场并留足休息。决赛日按可能打满两场抢13预留场地。</p></section>
-<div class="places" id="places"></div><footer id="saveinfo">比分与签位保存在当前浏览器。请固定使用同一浏览器和同一份 HTML 文件。</footer></main>
+<div class="places" id="places"></div><div id="parked" role="status"></div><div class="tools"><button id="backup">导出赛事备份</button><button id="restore">恢复备份</button><input type="file" accept=".json" id="restoreFile" hidden></div><footer id="saveinfo">比分与签位保存在当前浏览器。请固定使用同一浏览器和同一份 HTML 文件。</footer></main>
 <dialog id="match"><div class="between"><h2 id="mTitle"></h2><button class="link" data-close="match" aria-label="关闭">✕</button></div><p id="mInfo"></p><form id="scoreForm"><div id="scoreFields"></div><p id="route" class="tip"></p><div id="mError" class="error" role="alert"></div><div class="dfooter"><button type="button" id="clearScore" class="danger">撤销比分</button><button type="button" data-close="match">关闭</button><button class="dark" id="submitScore">保存比分</button></div></form></dialog>
-<dialog id="playerEditor" aria-labelledby="editTitle"><div class="between"><h2 id="editTitle">编辑选手姓名</h2><button data-close="playerEditor" aria-label="关闭姓名编辑">✕</button></div><p>按签号填写真实姓名。已录比分、晋级记录和名次都跟随原签号。</p><form id="playerForm"><div id="playerInputs" class="editorList"></div><div id="playerError" role="alert" class="error"></div><div class="dfooter"><button type="button" data-close="playerEditor">取消</button><button class="dark" type="submit">保存姓名</button></div></form></dialog>
+<dialog id="playerEditor" aria-labelledby="editTitle"><div class="between"><h2 id="editTitle">编辑选手姓名</h2><button data-close="playerEditor" aria-label="关闭姓名编辑">✕</button></div><p>按现场首轮对阵填写，两格对应一场。缺席留空。原两个空位现为31号签（场01乙方）和32号签（场16甲方），其余签号沿用原表。</p><form id="playerForm"><div id="playerInputs" class="editorList"></div><div id="playerError" role="alert" class="error"></div><div class="dfooter"><button type="button" data-close="playerEditor">取消</button><button class="dark" type="submit">保存姓名</button></div></form></dialog>
 <dialog id="previewDialog" aria-labelledby="previewTitle"><div class="between"><div><h2 id="previewTitle">对阵图预览</h2><div id="previewInfo" role="status"></div></div><div class="tools"><button id="previewZoom">放大查看</button><button id="savePreview" class="dark">下载此图</button><button data-close="previewDialog">关闭</button></div></div><div id="previewScroll"><img id="previewImage" alt="当前单打签表导出预览"></div></dialog>
-<dialog id="roster"><h2>参赛名单与抽签</h2><p>每行一人，共30人。签序中的第1人和第30人分处上下半区，首轮轮空。可按既有签序粘贴，或随机打乱后保存。</p><textarea id="namesInput" aria-label="30名选手，每行一人" spellcheck="false"></textarea><div id="rError" class="error"></div><div class="dfooter"><button id="shuffle">随机打乱</button><button data-close="roster">取消</button><button class="dark" id="saveNames">保存签序</button></div></dialog>
+<dialog id="roster"><h2>参赛名单与抽签</h2><p>按签号01至32的顺序每行填写一人。中间缺席请保留空行，末尾空行可省略。31、32号签分别是原场01乙方、场16甲方。现场已抽签请直接保存。
+</p><textarea id="namesInput" aria-label="按签号01至32填写，缺席保留空行" spellcheck="false"></textarea><div id="rError" class="error"></div><div class="dfooter"><button id="shuffle">随机打乱</button><button data-close="roster">取消</button><button class="dark" id="saveNames">保存签序</button></div></dialog>
 <script>
 'use strict';
 const phases=[];
@@ -36,7 +37,7 @@ function phase(title,kind,day,race,sources){
   const group={title,kind,day,race,ids:[]}; phases.push(group);
   for(const src of sources){const id=games.length;games.push({id,src,group,race});group.ids.push(id)}
 }
-const opening=[P(1),P(0),...Array.from({length:28},(_,i)=>P(i+2)),P(0),P(30)];
+const opening=[P(1),P(31),...Array.from({length:28},(_,i)=>P(i+2)),P(32),P(30)];
 phase('首轮','首轮',0,5,pairs(opening));
 phase('败者组第一轮','败者组',0,5,pairs(losers(1,16)));
 phase('胜者组第一轮','胜者组',0,5,pairs(winners(1,16)));
@@ -55,14 +56,14 @@ phase('决胜加赛','决赛',2,13,[[W(55),W(61)]]);
 const pad=n=>String(n).padStart(2,'0');
 function sourceText(src){if('p' in src)return src.p?pad(src.p)+'号签':'轮空';return '#'+pad(src.w||src.l)+(src.w?' 胜':' 负')}
 function validScore(v,race){return Array.isArray(v)&&v.length===2&&v.every(n=>Number.isInteger(n)&&n>=0&&n<=race)&&Math.max(...v)===race&&v[0]!==v[1]}
-function evaluate(records){
+function evaluate(records,names=state.names){
   const out=[null];
   for(const g of games.slice(1)){
-    const slots=g.src.map(s=>'p' in s?s.p:s.w?out[s.w].win:out[s.l].lose);
+    const slots=g.src.map(s=>'p' in s?(names[s.p-1]?s.p:0):s.w?out[s.w].win:out[s.l].lose);
     const m={slots,status:'wait',win:null,lose:null,score:null};
-    if(g.id===63 && (out[62].status!=='done'||out[62].win!==out[61].win))m.status=out[62].status==='done'?'off':'conditional';
+    if(g.id===63 && (out[62].status!=='done'||out[62].win!==out[61].win))m.status=['done','empty','bye'].includes(out[62].status)?'off':'conditional';
     else if(slots.every(x=>x!==null)){
-      if(slots.includes(0)){m.status='bye';m.win=slots[0]||slots[1];m.lose=0}
+      if(slots.includes(0)){m.status=slots.every(s=>s===0)?'empty':'bye';m.win=slots[0]||slots[1];m.lose=0}
       else{
         m.status='ready';
         const rec=records[g.id];
@@ -77,32 +78,59 @@ function evaluate(records){
   return out;
 }
 const days=[
- {date:'12.05',week:'周六',name:'开赛日',range:'01–32',target:'完成首轮、败者组第一轮和胜者组第一轮。',count:'28场'},
- {date:'12.06',week:'周日',name:'晋级日',range:'33–57',target:'推进胜败两组，产生胜者组冠军和败者组第六轮对阵。',count:'25场'},
- {date:'12.12',week:'周六',name:'决赛日',range:'58–63',target:'决出前四名、季军和冠亚军，预留一场决胜加赛。',count:'5或6场'}
+ {date:'12.05',week:'周六',name:'开赛日',range:'01–32',target:'完成首轮、败者组第一轮和胜者组第一轮。'},
+ {date:'12.06',week:'周日',name:'晋级日',range:'33–57',target:'推进胜败两组，产生胜者组冠军和败者组第六轮对阵。'},
+ {date:'12.12',week:'周六',name:'决赛日',range:'58–63',target:'决出前四名、季军和冠亚军，预留一场决胜加赛。'}
 ];
 </script><script>const $=id=>document.getElementById(id);
-const key='guilin-pool-2026-dec-singles-30-v1';
-const fresh=()=>({version:1,rev:0,names:Array.from({length:30},(_,i)=>'选手'+pad(i+1)),records:{}});
+const oldKey='guilin-pool-2026-dec-singles-30-v1';
+const key='guilin-pool-2026-dec-singles-32-v2';
+const fresh=()=>({version:2,rev:0,names:Array(32).fill(''),records:{}});
+function decodeState(raw){
+ const data=JSON.parse(raw);
+ if(!data||![1,2].includes(data.version)||!Array.isArray(data.names)||
+    data.names.length!==(data.version===1?30:32)||!data.names.every(n=>typeof n==='string'&&n.length<=28)||
+    !Number.isSafeInteger(data.rev)||data.rev<0||!data.records||typeof data.records!=='object'||Array.isArray(data.records))throw Error('格式不符');
+ const used=new Set();
+ for(const [id,rec] of Object.entries(data.records)){
+  const g=games[id];
+  if(!g||String(g.id)!==id||!rec||!Array.isArray(rec.ids)||rec.ids.length!==2||rec.ids[0]===rec.ids[1]||
+     !rec.ids.every(n=>Number.isInteger(n)&&n>=1&&n<=data.names.length)||!validScore(rec.score,g.race))throw Error('比赛记录无效');
+  rec.ids.forEach(n=>used.add(n));
+ }
+ if(data.version===1){
+  data.names=data.names.map((name,i)=>name==='选手'+pad(i+1)&&!used.has(i+1)?'':name);
+  data.names.push('','');data.version=2;
+ }
+ const filled=data.names.filter(Boolean);
+ if(new Set(filled).size!==filled.length)throw Error('有重复姓名');
+ return data;
+}
 let state=fresh(),storageOK=true;
-try{const raw=localStorage.getItem(key);if(raw){const v=JSON.parse(raw);if(v.version!==1||!Array.isArray(v.names)||v.names.length!==30||!v.names.every(n=>typeof n==='string'&&n.trim())||!v.records)throw Error();state=v}}catch{$('warning').textContent='未能读取本地比赛记录，请确认使用原来的浏览器及文件位置。';storageOK=false}
+try{
+ const current=localStorage.getItem(key),raw=current??localStorage.getItem(oldKey);
+ if(raw!==null){state=decodeState(raw);if(current===null)$('warning').textContent='已读取旧版名单与比分。请核对到场选手；原空位在场01乙方和场16甲方。'}
+}catch{storageOK=false;$('warning').textContent='无法读取本地记录。当前页面只在内存中录分，请导出赛事备份。'}
+
 let model,selected=0,editRev=0,hits=[];
-const st={ready:'可录分',done:'已完赛',wait:'待对手',bye:'自动晋级',off:'无需加赛',conditional:'条件加赛'};
-const pname=(n,fallback)=>n===null?fallback:n===0?'轮空':state.names[n-1];
+const st={ready:'可录分',done:'已完赛',wait:'待对手',bye:'自动晋级',empty:'双方缺席',off:'无需加赛',conditional:'条件加赛'};
+const pname=(n,fallback)=>n===null?fallback:n===0?'空位':state.names[n-1];
 function node(tag,cls,str){const e=document.createElement(tag);if(cls)e.className=cls;if(str!==undefined)e.textContent=str;return e}
 function commit(next){
- if(storageOK){try{const v=JSON.parse(localStorage.getItem(key)||'null');if(v&&v.rev!==state.rev){state=v;render();alert('另一窗口已更新比赛，请重新打开该场核对。');return false}
+ if(storageOK){try{const v=JSON.parse(localStorage.getItem(key)||'null');if(v&&v.rev!==state.rev){state=decodeState(JSON.stringify(v));render();alert('另一窗口已更新比赛，请重新打开该场核对。');return false}
  next.rev=state.rev+1;localStorage.setItem(key,JSON.stringify(next))}catch{storageOK=false;$('warning').textContent='浏览器无法保存数据。本次录分只在当前页面有效，请及时下载对阵图。'}}
  if(!storageOK)next.rev=state.rev+1;state=next;render();return true;
 }
-window.addEventListener('storage',e=>{if(e.key===key&&e.newValue){try{state=JSON.parse(e.newValue);render()}catch{}}});
+window.addEventListener('storage',e=>{if(e.key===key&&e.newValue){try{state=decodeState(e.newValue);render()}catch{}}});
 function render(){
  model=evaluate(state.records);const completed=model.filter(m=>m?.status==='done').length;const ready=model.filter(m=>m?.status==='ready').length;
  const stats=$('stats');stats.replaceChildren();
- for(const [v,t] of [['30','参赛选手'],['2','首轮轮空'],[completed,'已完赛场次'],[ready,'当前可录分']]){const e=node('div','stat');e.append(node('b','',v),node('small','',t));stats.append(e)}
- const finish=model[63].status==='done'?model[63]:model[63].status==='off'?model[62]:null;
+ for(const [v,t] of [[state.names.filter(Boolean).length,'实际参赛'],[32-state.names.filter(Boolean).length,'空签位'],[completed,'已完赛场次'],[ready,'当前可录分']]){const e=node('div','stat');e.append(node('b','',v),node('small','',t));stats.append(e)}
+ const finish=model[63].status==='done'?model[63]:model[63].status==='off'&&model[62].status==='done'?model[62]:null;
  $('places').textContent=[finish?'冠军　'+pname(finish.win):'',finish?'亚军　'+pname(finish.lose):'',model[61].status==='done'?'季军　'+pname(model[61].lose):'',model[60].status==='done'?'第四名　'+pname(model[60].lose):''].filter(Boolean).join('　　 ');
- renderCards();if(!$('map').hidden)drawChart();
+ const held=Object.keys(state.records).filter(id=>model[id].status!=='done');
+ $('parked').textContent=held.length?'保留待核对的原比分：'+held.map(id=>'#'+pad(id)).join('、')+'。点场次可查看原记录。':'';
+ renderPlan();renderCards();if(!$('map').hidden)drawChart();
 }
 function renderCards(){
  const target=$('cards');target.replaceChildren();for(const g of games.slice(1)){
@@ -118,69 +146,122 @@ function openMatch(id){
  $('mTitle').textContent='#'+pad(id)+'　'+g.group.title;$('mInfo').textContent=st[m.status]+'　·　抢'+g.race+'　·　先赢'+g.race+'局者胜';
  const fields=$('scoreFields');fields.replaceChildren();m.slots.forEach((s,i)=>{const label=node('div','scoreRow');
  const who=node('span','playerName');const name=node('b','',pname(s,sourceText(g.src[i])));name.id='matchName'+i;who.append(name);
- if(s>0){const rename=node('button','link rename','改名');rename.type='button';rename.setAttribute('aria-label','修改'+pname(s)+'的姓名');rename.onclick=e=>{e.preventDefault();openPlayerEditor(s)};who.append(rename)}
+ const seat=s||g.src[i].p;if(seat>0){const rename=node('button','link rename',s?'改名':'填姓名');rename.type='button';rename.setAttribute('aria-label','编辑'+pad(seat)+'号签姓名');rename.onclick=e=>{e.preventDefault();openPlayerEditor(seat)};who.append(rename)}
  label.append(who);const inp=node('input');inp.type='number';inp.step='1';inp.min=0;inp.max=g.race;inp.required=true;inp.disabled=!can;inp.id='val'+i;inp.setAttribute('aria-labelledby','matchName'+i);inp.value=m.score?.[i]??'';inp.placeholder='局数';label.append(inp);fields.append(label)});
  $('route').textContent=id>=62?'胜者组冠军赢下场62即夺冠；败者组冠军赢场62时，两人进入场63，从0∶0开始抢13。':'胜者 → '+(destination(id,'w')||'结束')+'　｜　负者 → '+(destination(id,'l')||'淘汰');
+ const held=state.records[id];if(held&&m.status!=='done')$('route').textContent+='　｜　原记录：'+held.ids.map(n=>pad(n)+'号签').join(' 对 ')+ '，比分 '+held.score.join('∶')+'。';
  $('mError').textContent='';$('submitScore').hidden=!can;$('clearScore').hidden=m.status!=='done';$('match').showModal();if(can)$('val0').focus();
 }
 function changeScore(rec){
  if(state.rev!==editRev){$('mError').textContent='数据已在其他窗口更新，请关闭后重新选择。';return}
  const next={...state,records:{...state.records}};if(rec)next.records[selected]=rec;else delete next.records[selected];
- const check=evaluate(next.records);const removed=Object.keys(next.records).filter(id=>check[id].status!=='done');
- if(removed.length&&!confirm('此次更改会撤销下游场次 '+removed.map(n=>'#'+pad(n)).join('、')+' 的比分，需要重新录入。继续吗？'))return;
- for(const id of removed)delete next.records[id];if(commit(next))$('match').close();
+ const check=evaluate(next.records);
+ const changed=Object.keys(state.records).filter(id=>Number(id)!==selected&&model[id].status==='done'&&check[id].status!=='done');
+ if(changed.length&&!confirm('以下后续比分需要核对：'+changed.map(n=>'#'+pad(n)).join('、')+'。原记录在双方签位吻合时恢复。确认修改？'))return;
+ if(rec&&state.records[selected]&&model[selected].status!=='done'&&!confirm('该场存有另一组签位的比分。确认按当前对阵重新录分并替换原记录？'))return;
+ if(commit(next))$('match').close();
+
 }
 $('scoreForm').onsubmit=e=>{e.preventDefault();const g=games[selected],m=model[selected],scores=[$('val0').valueAsNumber,$('val1').valueAsNumber];if(!validScore(scores,g.race)){$('mError').textContent='请输入有效终场比分：胜者恰为'+g.race+'局，另一方少于'+g.race+'局。';return}changeScore({ids:m.slots.slice(),score:scores})};
 $('clearScore').onclick=()=>{if(confirm('撤销本场比分？'))changeScore(null)};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());
-$('names').onclick=()=>{editRev=state.rev;$('namesInput').value=state.names.join('\n');$('rError').textContent=Object.keys(state.records).length?'已开始录分；仅可按原签位修正姓名。':'';$('shuffle').disabled=!!Object.keys(state.records).length;$('roster').showModal()};
-function takeNames(){const a=$('namesInput').value.trim().split(/\r?\n/).map(v=>v.trim());if(a.length!==30||a.some(n=>!n||n.length>28)||new Set(a).size!==30){$('rError').textContent='请填写30个不重复的姓名，每行一人、最多28个字符。同名者请加部门或编号。';return null}return a}
-$('shuffle').onclick=()=>{const a=takeNames();if(!a)return;for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}$('namesInput').value=a.join('\n');$('rError').textContent='签序已打乱，点击保存后生效。'};
-$('saveNames').onclick=()=>{const a=takeNames();if(!a)return;if(editRev!==state.rev){$('rError').textContent='其他窗口已更新，请重新打开名单。';return}if(Object.keys(state.records).length&&a.some((v,i)=>state.names.includes(v)&&state.names[i]!==v)){$('rError').textContent='已有比赛结果，不能互换签位。请只修正原签位姓名。';return}if(Object.keys(state.records).length&&!confirm('已有比分。确认这些姓名对应原选手签位吗？'))return;if(commit({...state,names:a}))$('roster').close()};
+const slotInfo=new Map();
+opening.forEach(({p},i)=>slotInfo.set(p,'场'+pad(1+Math.floor(i/2))+(i%2?'乙方':'甲方')+' · '+pad(p)+'号签'));
+function rosterError(names){
+ const seen=new Set();
+ for(const [i,name] of names.entries()){
+  if(!name)continue;
+  if(name.length>28)return [i,'姓名最多28个字符。'];
+  if(seen.has(name))return [i,'姓名重复，请核对签位。同名选手可加部门或编号。'];
+  seen.add(name);
+ }
+ return null;
+}
+function saveRoster(names,revision,error){
+ if(state.rev!==revision){error.textContent='其他窗口已更新，请重新打开名单。';return false}
+ const problem=rosterError(names);if(problem){error.textContent=problem[1];return false}
+ const next=evaluate(state.records,names);
+ const affected=Object.keys(state.records).filter(id=>model[id].status==='done'&&next[id].status!=='done');
+ const changed=names.some((n,i)=>state.names[i]&&n&&state.names[i]!==n);
+ if((affected.length||changed&&Object.keys(state.records).length)&&!confirm(
+   (affected.length?'以下已录场次需要重新核对：'+affected.map(i=>'#'+pad(i)).join('、')+'。原比分保留，双方签位重新吻合后恢复显示。':'原签位的历史比分将使用修改后的姓名。')+' 确认保存？'))return false;
+ return commit({...state,names});
+}
+$('names').onclick=()=>{
+ editRev=state.rev;$('namesInput').value=state.names.join('\n');$('rError').textContent='';
+ $('shuffle').disabled=!!Object.keys(state.records).length;$('roster').showModal();
+};
+function takeNames(){
+ const a=$('namesInput').value.split(/\r?\n/).map(n=>n.trim());
+ while(a.length>32&&!a.at(-1))a.pop();
+ if(a.length>32){$('rError').textContent='最多32个签位，请检查行数。';return null}
+ while(a.length<32)a.push('');
+ const problem=rosterError(a);
+ if(problem){$('rError').textContent=problem[1];return null}return a;
+}
+$('shuffle').onclick=()=>{
+ const a=takeNames();if(!a||Object.keys(state.records).length)return;
+ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+ $('namesInput').value=a.join('\n');$('rError').textContent='签位已打乱，保存后生效。';
+};
+$('saveNames').onclick=()=>{const a=takeNames();if(a&&saveRoster(a,editRev,$('rError')))$('roster').close()};
 let rosterRevision;
 function openPlayerEditor(slot=1){
-  rosterRevision=state.rev;
-  const list=$('playerInputs');
-  list.replaceChildren();
-  state.names.forEach((value,i)=>{
-    const label=node('label'),field=node('input');
-    field.value=value;
-    field.maxLength=28;
-    field.required=true;
-    field.autocomplete='off';
-    label.append(node('span','',pad(i+1)+'号签'),field);
-    list.append(label);
-  });
-  $('playerError').textContent='';
-  $('playerEditor').showModal();
-  const target=list.querySelectorAll('input')[slot-1];
-  target.focus();
-  target.select();
+ rosterRevision=state.rev;
+ const list=$('playerInputs');list.replaceChildren();
+ for(const {p} of opening){
+  const label=node('label'),field=node('input');field.dataset.slot=p;field.value=state.names[p-1];
+  field.placeholder='缺席留空';field.maxLength=28;field.autocomplete='off';
+  label.append(node('span','',slotInfo.get(p)),field);list.append(label);
+ }
+ $('playerError').textContent='';$('playerEditor').showModal();
+ const target=list.querySelector('[data-slot="'+slot+'"]');target.focus();target.select();
 }
 $('editPlayers').onclick=()=>openPlayerEditor();
 $('playerForm').onsubmit=e=>{
-  e.preventDefault();
-  if(state.rev!==rosterRevision){$('playerError').textContent='另一窗口已更新数据，请关闭并重新打开姓名编辑。';return}
-  const fields=Array.from($('playerInputs').querySelectorAll('input'));
-  const names=fields.map(field=>field.value.trim());
-  const invalid=names.findIndex((v,i)=>!v||names.indexOf(v)!==i);
-  if(invalid!==-1){$('playerError').textContent='请填写姓名。同名选手请在姓名后加部门或编号。';fields[invalid].focus();return}
-  const activeMatch=$('match').open;
-  const canContinue=activeMatch && editRev===state.rev;
-  if(!commit({...state,names}))return;
-  if(canContinue){
-    editRev=state.rev;
-    model[selected].slots.forEach((slot,i)=>{
-      if(slot>0){const el=$('matchName'+i);el.textContent=pname(slot);el.nextElementSibling.setAttribute('aria-label','修改'+pname(slot)+'的姓名')}
-    });
+ e.preventDefault();const names=Array(32).fill('');
+ for(const f of $('playerInputs').querySelectorAll('input'))names[Number(f.dataset.slot)-1]=f.value.trim();
+ const previous=model[selected];const dialog=$('match').open;
+ if(!saveRoster(names,rosterRevision,$('playerError')))return;
+ $('playerEditor').close();
+ if(dialog){
+  const pending=[$('val0').value,$('val1').value];
+  $('match').close();openMatch(selected);
+  if(previous.status===model[selected].status&&previous.slots.every((v,i)=>v===model[selected].slots[i])){
+   $('val0').value=pending[0];$('val1').value=pending[1];
   }
-  $('playerEditor').close();
+ }
 };
+function backup(){
+ const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob),link=node('a');link.href=url;link.download='单打32签位-赛事备份.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+$('backup').onclick=backup;
+$('restore').onclick=()=>$('restoreFile').click();
+$('restoreFile').onchange=async e=>{
+ const file=e.target.files[0];e.target.value='';if(!file)return;
+ const revision=state.rev;
+ try{
+  const data=decodeState(await file.text());
+  if(!confirm('用备份中的 '+data.names.filter(Boolean).length+' 人和 '+Object.keys(data.records).length+' 条比分恢复当前赛事？'))return;
+  if(state.rev!==revision){alert('当前数据已更新，请重新选择备份。');return}
+  commit({...data,rev:state.rev});
+ }catch{alert('无法恢复：请选择本单打工作台的有效赛事备份。')}
+};
+
 function tab(which){for(const b of document.querySelectorAll('[data-tab]')){const on=b.dataset.tab===which;b.classList.toggle('on',on);$(b.dataset.tab).hidden=!on}if(which==='map')drawChart()}
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
 $('round').add(new Option('全部轮次','all'));phases.forEach((p,i)=>$('round').add(new Option(p.title,i)));$('round').value='0';
 $('round').onchange=$('status').onchange=renderCards;$('available').onclick=()=>{$('round').value='all';$('status').value='ready';renderCards()};
-days.forEach((d,i)=>{const box=node('article','day');box.append(node('b','',d.date),node('span','','　'+d.week),node('h3','',d.name+' · '+d.count),node('p','','场'+d.range+'　'+d.target));const ul=node('ul');phases.filter(p=>p.day===i).forEach(p=>ul.append(node('li','','#'+pad(p.ids[0])+(p.ids.length>1?'–'+pad(p.ids.at(-1)):'')+'　'+p.title+'　抢'+p.race)));box.append(ul);$('days').append(box)});
+function renderPlan(){
+ const simulated={},counts=[0,0,0];
+ let rounds=evaluate(simulated);
+ for(const g of games.slice(1,63)){
+  const m=rounds[g.id];if(m.status!=='ready')continue;
+  simulated[g.id]={ids:m.slots,score:[g.race,0]};counts[g.group.day]++;rounds=evaluate(simulated);
+ }
+ $('days').replaceChildren();
+ days.forEach((d,i)=>{const box=node('article','day');box.append(node('b','',d.date),node('span','','　'+d.week),node('h3','',d.name+' · '+counts[i]+'场'+(i===2&&rounds[62].status==='done'?'（加赛另计）':'')),node('p','','场'+d.range+'　'+d.target));const ul=node('ul');phases.filter(p=>p.day===i).forEach(p=>ul.append(node('li','','#'+pad(p.ids[0])+(p.ids.length>1?'–'+pad(p.ids.at(-1)):'')+'　'+p.title+'　抢'+p.race)));box.append(ul);$('days').append(box)});}
 
 const CW=3580,CH=2630,BW=342,BH=70;
 function layout(){
@@ -196,10 +277,10 @@ function drawChart(){
  function rect(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
  function text(x,y,v,size,color,bold=false,max=9999){c.fillStyle=color;c.font=(bold?'bold ':'')+size+'px "Microsoft YaHei","PingFang SC",sans-serif';c.textBaseline='middle';let s=String(v);if(c.measureText(s).width>max){while(s.length&&c.measureText(s+'…').width>max)s=s.slice(0,-1);s+='…'}c.fillText(s,x,y)}
  function path(arr,color='#99AB9B',width=2){c.beginPath();c.strokeStyle=color;c.lineWidth=width;arr.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke()}
- rect(0,0,CW,CH,'#F7F5EC');rect(0,0,CW,172,'#103E32');text(64,61,'中式黑八单人挑战赛  /  30人双败对阵图',52,'#F8EACF',true);text(66,130,'独秀 · 同辉　｜　桂林研发中心台球协会 2026 第二届　｜　12月5日—12月12日　·　星盛台球俱乐部',27,'#D8E3D6');
- text(2690,67,'32签位　·　30人　·　2个首轮轮空',37,'#F6D3A9',true);text(2690,125,'场号沿用32签表；实际对赛58或59场',26,'#D8E3D6');
+ rect(0,0,CW,CH,'#F7F5EC');rect(0,0,CW,172,'#103E32');text(64,61,'中式黑八单人挑战赛  /  单打双败对阵图',52,'#F8EACF',true);text(66,130,'独秀 · 同辉　｜　桂林研发中心台球协会 2026 第二届　｜　12月5日—12月12日　·　星盛台球俱乐部',27,'#D8E3D6');
+ text(2690,67,'32签位　·　'+state.names.filter(Boolean).length+'人到场',37,'#F6D3A9',true);text(2690,125,'场号沿用现场32签表　·　缺席留空',26,'#D8E3D6');
  text(68,216,'首轮与胜者组',34,'#174D38',true);
- const heads=[['首轮 · 14场实赛',66],['胜者组第一轮',584],['胜者组第二轮',1102],['胜者组半决赛',1620],['胜者组决赛',2138],['总决赛',2656],['决胜加赛（如需）',3140]];
+ const heads=[['首轮 · '+model.slice(1,17).filter(m=>['ready','done'].includes(m.status)).length+'场实赛',66],['胜者组第一轮',584],['胜者组第二轮',1102],['胜者组半决赛',1620],['胜者组决赛',2138],['总决赛',2656],['决胜加赛（如需）',3140]];
  heads.forEach(([t,x])=>text(x,269,t,25,'#354F40',true));
  rect(0,1529,CW,94,'#E1E9DC');text(68,1577,'败者组',34,'#174D38',true);text(285,1578,'每场负者淘汰。带“负”标记的签位来自相应胜者组场次。',26,'#46644E');
  ['第一轮','第二轮','第三轮','第四轮','第五轮','第六轮','半决赛','决赛'].forEach((s,i)=>text(66+i*442,1655,'败者组'+s,25,'#354F40',true));
@@ -208,7 +289,7 @@ function drawChart(){
   const ax=from.x+BW,ay=from.y,bx=p.x,by=p.y+(j?16:-14),mid=(ax+bx)/2;path([[ax,ay],[mid,ay],[mid,by],[bx,by]])})
  }
  for(const g of games.slice(1)){
-  const {x,y}=pos[g.id],m=model[g.id],muted=['off','conditional','bye'].includes(m.status);
+  const {x,y}=pos[g.id],m=model[g.id],muted=['off','conditional','bye','empty'].includes(m.status);
   rect(x,y-35,BW,BH,'#B7C6B6');rect(x+1,y-34,BW-2,BH-2,muted?'#EBEEE4':'#FFFDF6');
   rect(x,y-35,68,BH,m.status==='done'?'#97663B':m.status==='ready'?'#27634E':'#52695A');
   text(x+9,y-9,'#'+pad(g.id),23,'#FFF5E3',true);text(x+10,y+16,'抢'+g.race,16,'#EFE7D5');
@@ -226,7 +307,7 @@ function drawChart(){
  if($('places').textContent)text(1620,1308,$('places').textContent,25,'#76532C',true,1800);
  text(2718,2140,'负者获第四名',23,'#46644E');text(3160,2140,'负者获季军',23,'#46644E');text(3160,2181,'胜者进入场62',23,'#46644E');
  rect(0,2468,CW,162,'#E1E9DC');text(66,2515,'读图　｜　# 为场号，“#25 负”表示场25负者。每张卡片右侧显示已录入的终场比分。',29,'#264636',true);
- text(66,2575,'轮空无比分、无负者。场01、16为首轮轮空，场17、24在上游产生晋级人选后自动通过。',25,'#476454');
+ text(66,2575,'首轮32个位置均可参赛。单方到场直接晋级，双方为空则本场跳过，两者均不计比分。',25,'#476454');
  return cv;
 }
 $('chart').onclick=e=>{const r=$('chart').getBoundingClientRect(),x=(e.clientX-r.left)*CW/r.width,y=(e.clientY-r.top)*CH/r.height;const h=hits.find(h=>x>=h.x&&x<=h.x+h.w&&y>=h.y&&y<=h.y+h.h);if(h)openMatch(h.id)};
@@ -234,7 +315,7 @@ $('zoom').onclick=()=>{const z=$('chart').classList.toggle('zoom');$('zoom').tex
 function downloadImage(url){
   const a=node('a');
   a.href=url;
-  a.download='独秀同辉-30人单打对阵图-'+new Date().toLocaleDateString('sv-SE')+'.png';
+  a.download='独秀同辉-单打对阵图-'+new Date().toLocaleDateString('sv-SE')+'.png';
   document.body.append(a);a.click();a.remove();
 }
 function chartBlob(){
